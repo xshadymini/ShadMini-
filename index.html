@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>ShadMini AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Hamburger (mobile only) -->
+    <button class="hamburger" id="hamburgerBtn" aria-label="القائمة">
+      <i data-lucide="menu"></i>
+    </button>
+
+    <!-- Sidebar (right side because RTL) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <i data-lucide="sparkles" class="brand-icon"></i>
+          <span class="brand-name">ShadMini AI</span>
+        </div>
+
+        <div class="info-box">
+          <p class="info-desc">مساعد ذكي متعدد النماذج للكتابة والترجمة والبرمجة</p>
+          <p class="info-credit">التصميم بواسطة <strong>ShadyRahimo</strong></p>
+          <a href="https://t.me/AbuAlaX" target="_blank" rel="noopener noreferrer" class="telegram-btn" aria-label="Telegram">
+            <i data-lucide="send"></i>
+          </a>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+          <i data-lucide="sparkles"></i>
+          <span>New Chat</span>
+        </button>
+      </div>
+
+      <div class="chats-list" id="chatsList"></div>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+          <span class="theme-label" id="themeLabel">الوضع الداكن</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Main chat area -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <label class="model-label" for="modelSelect">النموذج</label>
+          <div class="select-wrapper">
+            <select id="modelSelect" class="model-select"></select>
+            <i data-lucide="chevron-down" class="select-caret"></i>
+          </div>
+        </div>
+      </header>
+
+      <section class="messages" id="messages"></section>
+
+      <footer class="composer">
+        <div class="composer-inner">
+          <textarea
+            id="userInput"
+            class="user-input"
+            rows="1"
+            placeholder="اكتب رسالتك هنا..."
+            autocomplete="off"
+          ></textarea>
+
+          <button class="stop-btn" id="stopBtn" aria-label="إيقاف" hidden>
+            <i data-lucide="square"></i>
+          </button>
+
+          <button class="send-btn" id="sendBtn" aria-label="إرسال">
+            <i data-lucide="send-horizontal"></i>
+          </button>
+        </div>
+        <p class="composer-hint">Enter للإرسال • Shift+Enter لسطر جديد</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
